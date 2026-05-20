@@ -848,180 +848,7 @@ body {
   border-top: 8px solid #ffffe5;
 }
 
-/* --- XP Welcome Screen (Login) --- */
-.xp-login-screen {
-  position: fixed;
-  inset: 0;
-  background: #1A3A7A;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: space-between;
-  z-index: 99999;
-}
-
-/* Top Header Bar */
-.xp-welcome-top {
-  background: linear-gradient(180deg, #1A5AC8 0%, #0E3A9C 40%, #0A2A78 100%);
-  border-bottom: 3px solid #6A9BE0;
-  padding: 12px 24px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  height: 70px;
-}
-
-.xp-welcome-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.xp-welcome-divider-v {
-  width: 1px;
-  height: 40px;
-  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-  margin: 0 16px;
-}
-
-/* Center panel */
-.xp-welcome-center {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 16px;
-}
-
-/* User Card */
-.xp-welcome-user-card {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 8px;
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  max-width: 320px;
-  backdrop-filter: blur(4px);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-}
-
-.xp-welcome-avatar {
-  width: 64px;
-  height: 64px;
-  border: 3px solid rgba(255, 255, 255, 0.5);
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-}
-
-.xp-welcome-user-name {
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-.xp-welcome-input {
-  width: 100%;
-  padding: 6px 10px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid #7F9DB9;
-  border-radius: 3px;
-  font-size: 13px;
-  font-family: "Tahoma", sans-serif;
-  color: #000;
-  outline: none;
-  box-sizing: border-box;
-}
-
-.xp-welcome-input:focus {
-  border-color: #5B9BD5;
-  background: white;
-  box-shadow: 0 0 4px rgba(91, 155, 213, 0.5);
-}
-
-.xp-welcome-btn-primary {
-  width: 100%;
-  padding: 8px 16px;
-  background: linear-gradient(180deg, #4A98E8 0%, #2070C8 100%);
-  border: 1px solid #1050A0;
-  border-radius: 4px;
-  color: white;
-  font-size: 13px;
-  font-weight: bold;
-  font-family: "Tahoma", sans-serif;
-  cursor: pointer;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-
-.xp-welcome-btn-primary:hover {
-  background: linear-gradient(180deg, #5AABE8 0%, #3080D8 100%);
-}
-
-.xp-welcome-btn-primary:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.xp-welcome-switch-btn {
-  margin-top: 14px;
-  background: transparent;
-  border: none;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 12px;
-  cursor: pointer;
-  text-decoration: underline;
-  font-family: "Tahoma", sans-serif;
-}
-
-.xp-welcome-switch-btn:hover {
-  color: white;
-}
-
-/* Bottom Bar */
-.xp-welcome-bottom {
-  background: linear-gradient(180deg, #0A2A78 0%, #0E3A9C 50%, #1A5AC8 100%);
-  border-top: 3px solid #6A9BE0;
-  padding: 10px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 54px;
-}
-
-.xp-welcome-turnoff {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: transparent;
-  border: none;
-  color: white;
-  cursor: pointer;
-  font-family: "Tahoma", sans-serif;
-}
-
-.xp-welcome-turnoff:hover .xp-welcome-turnoff-icon {
-  background: #E04040;
-}
-
-.xp-welcome-turnoff-icon {
-  width: 28px;
-  height: 28px;
-  background: #C03030;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  transition: background 0.2s;
-}
+/* --- XP Welcome Screen Styles (consolidated at the bottom) --- */
 
 /* --- XP Desktop Icons --- */
 .xp-desktop-icons {
@@ -1598,125 +1425,6 @@ body {
     padding: 20px;
   }
 
-  /* Mobile Login - Welcome Screen Overhaul */
-  .xp-login-screen {
-    height: 100dvh;
-    width: 100vw;
-    overflow: hidden;
-  }
-
-  .xp-welcome-top {
-    height: 60px;
-    padding: 8px 16px;
-  }
-
-  .xp-welcome-center {
-    flex-direction: column !important;
-    padding: 16px;
-    overflow-y: auto;
-  }
-
-  .xp-welcome-left-side {
-    align-items: center;
-    padding-right: 0;
-    padding-bottom: 12px;
-    flex: 0 0 auto;
-  }
-
-  .xp-welcome-left-side .xp-welcome-logo {
-    justify-content: center;
-  }
-
-  .xp-welcome-left-side > div:last-child {
-    text-align: center;
-    font-size: 14px !important;
-    margin-top: 8px !important;
-  }
-
-  .xp-welcome-divider-v {
-    display: none;
-  }
-
-  .xp-welcome-right-side {
-    align-items: center;
-    padding-left: 0;
-    width: 100%;
-    flex: 0 0 auto;
-  }
-
-  .xp-welcome-user-card {
-    flex-direction: column !important;
-    align-items: center !important;
-    width: 100% !important;
-    max-width: 320px;
-    padding: 24px 20px;
-    gap: 12px;
-  }
-
-  .xp-welcome-avatar {
-    width: 80px;
-    height: 80px;
-  }
-
-  .xp-welcome-avatar svg {
-    width: 80px !important;
-    height: 80px !important;
-  }
-
-  .xp-welcome-user-name {
-    text-align: center;
-    font-size: 20px !important;
-  }
-
-  .xp-welcome-user-info {
-    width: 100%;
-    align-items: center;
-  }
-
-  .xp-welcome-form {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 12px !important;
-    width: 100%;
-  }
-
-  .xp-welcome-password-row {
-    flex-direction: column !important;
-    gap: 12px !important;
-  }
-
-  .xp-welcome-input {
-    min-height: 44px !important;
-    font-size: 16px !important;
-    padding: 10px 12px !important;
-    border: 2px inset #ffffff !important;
-    width: 100% !important;
-    box-sizing: border-box;
-  }
-
-  .xp-welcome-btn-primary {
-    width: 100% !important;
-    min-height: 44px !important;
-    height: 44px !important;
-    font-size: 18px !important;
-    border-radius: 6px;
-  }
-
-  .xp-welcome-switch-btn {
-    margin-top: 16px;
-    font-size: 14px;
-  }
-
-  .xp-welcome-bottom {
-    height: 70px;
-    padding: 0 16px;
-    flex-direction: row;
-  }
-
-  .xp-welcome-bottom > div:last-child {
-    font-size: 10px !important;
-  }
-
   /* Prevent text selection on mobile */
   .xp-title-bar-mobile,
   .xp-start-button,
@@ -1750,7 +1458,7 @@ body {
 }
 
 /* =========================================================
-   XP WELCOME SCREEN
+   XP WELCOME SCREEN - BASE STYLES
    ========================================================= */
 .xp-login-screen {
   width: 100vw;
@@ -1763,26 +1471,23 @@ body {
 }
 
 .xp-welcome-top {
-  height: 90px;
   background: linear-gradient(to right, #003399 0%, #0046D5 20%, #0046D5 80%, #003399 100%);
   border-bottom: 2px solid #F37021;
+  box-sizing: border-box;
 }
 
 .xp-welcome-center {
   flex: 1;
   display: flex;
-  flex-direction: row !important;
-  align-items: center;
   background: linear-gradient(to bottom, #5A7EDC 0%, #7496E4 50%, #5A7EDC 100%);
+  box-sizing: border-box;
 }
 
 .xp-welcome-left-side {
-  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-end;
-  padding-right: 40px;
+  box-sizing: border-box;
 }
 
 .xp-welcome-logo {
@@ -1794,57 +1499,42 @@ body {
 .xp-welcome-divider-v {
   width: 1px;
   background: linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
-  height: 80%;
   align-self: center;
 }
 
 .xp-welcome-right-side {
-  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
-  padding-left: 40px;
+  box-sizing: border-box;
 }
 
 .xp-welcome-user-card {
   display: flex;
-  align-items: center;
-  gap: 16px;
   background: rgba(255, 255, 255, 0.1);
-  padding: 16px;
-  border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  width: 320px;
-  transition: background 0.2s;
-}
-
-.xp-welcome-user-card:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  box-sizing: border-box;
 }
 
 .xp-welcome-user-info {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  box-sizing: border-box;
 }
 
 .xp-welcome-user-name {
   color: white;
-  font-size: 24px;
   font-weight: bold;
   text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
-  margin-bottom: 8px;
 }
 
 .xp-welcome-input {
   width: 100%;
-  padding: 4px 8px;
   border: 2px solid #8FA8E1;
   border-radius: 4px;
-  font-size: 14px;
   outline: none;
+  box-sizing: border-box;
 }
 
 .xp-welcome-input:focus {
@@ -1860,8 +1550,6 @@ body {
 
 .xp-welcome-password-row {
   display: flex;
-  flex-direction: row;
-  gap: 8px;
   align-items: center;
 }
 
@@ -1870,13 +1558,12 @@ body {
   border: 1px solid white;
   border-radius: 4px;
   color: white;
-  width: 28px;
-  height: 28px;
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
   box-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+  box-sizing: border-box;
 }
 
 .xp-welcome-btn-primary:hover:not(:disabled) {
@@ -1889,8 +1576,6 @@ body {
   color: white;
   text-decoration: underline;
   cursor: pointer;
-  margin-top: 16px;
-  font-size: 14px;
   text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
   font-family: Tahoma, Arial, sans-serif;
 }
@@ -1900,12 +1585,11 @@ body {
 }
 
 .xp-welcome-bottom {
-  height: 90px;
   background: linear-gradient(to right, #003399 0%, #0046D5 20%, #0046D5 80%, #003399 100%);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 40px;
+  box-sizing: border-box;
 }
 
 .xp-welcome-turnoff {
@@ -1913,13 +1597,10 @@ body {
   border: none;
   display: flex;
   align-items: center;
-  gap: 12px;
   cursor: pointer;
 }
 
 .xp-welcome-turnoff-icon {
-  width: 32px;
-  height: 32px;
   background: #D94635;
   border: 2px solid white;
   border-radius: 4px;
@@ -1927,12 +1608,280 @@ body {
   justify-content: center;
   align-items: center;
   color: white;
-  font-size: 16px;
   box-shadow: 1px 1px 3px rgba(0,0,0,0.5);
 }
 
 .xp-welcome-turnoff:hover .xp-welcome-turnoff-icon {
   background: #F15543;
+}
+
+/* =========================================================
+   XP WELCOME SCREEN - DESKTOP SPECIFIC (min-width: 769px)
+   ========================================================= */
+@media (min-width: 769px) {
+  .xp-welcome-top {
+    height: 90px;
+  }
+
+  .xp-welcome-center {
+    flex-direction: row !important;
+    align-items: center;
+  }
+
+  .xp-welcome-left-side {
+    flex: 1;
+    align-items: flex-end;
+    padding-right: 40px;
+  }
+
+  .xp-welcome-divider-v {
+    height: 80%;
+  }
+
+  .xp-welcome-right-side {
+    flex: 1;
+    align-items: flex-start;
+    padding-left: 40px;
+  }
+
+  .xp-welcome-user-card {
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    width: 320px;
+  }
+
+  .xp-welcome-avatar {
+    width: 64px;
+    height: 64px;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .xp-welcome-avatar svg {
+    width: 64px !important;
+    height: 64px !important;
+  }
+
+  .xp-welcome-user-info {
+    flex: 1;
+  }
+
+  .xp-welcome-user-name {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .xp-welcome-input {
+    padding: 4px 8px;
+    font-size: 14px;
+  }
+
+  .xp-welcome-password-row {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .xp-welcome-btn-primary {
+    width: 28px;
+    height: 28px;
+  }
+
+  .xp-welcome-switch-btn {
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .xp-welcome-bottom {
+    height: 90px;
+    padding: 0 40px;
+  }
+
+  .xp-welcome-turnoff {
+    gap: 12px;
+  }
+
+  .xp-welcome-turnoff-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+}
+
+/* =========================================================
+   XP WELCOME SCREEN - MOBILE SPECIFIC (max-width: 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .xp-login-screen {
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .xp-welcome-top {
+    height: 50px;
+    padding: 8px 16px;
+    flex-shrink: 0;
+  }
+
+  .xp-welcome-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    gap: 16px;
+  }
+
+  .xp-welcome-left-side {
+    align-items: center;
+    padding-right: 0;
+    padding-bottom: 0;
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .xp-welcome-left-side .xp-welcome-logo {
+    justify-content: center;
+    margin-bottom: 4px;
+    gap: 8px;
+  }
+
+  .xp-welcome-left-side .xp-welcome-logo span {
+    font-size: 22px !important;
+  }
+
+  .xp-welcome-left-side .xp-welcome-logo span:first-child {
+    font-size: 26px !important;
+  }
+
+  .xp-welcome-left-side > div:last-child {
+    text-align: center;
+    font-size: 14px !important;
+    margin-top: 4px !important;
+  }
+
+  .xp-welcome-divider-v {
+    display: none !important;
+  }
+
+  .xp-welcome-right-side {
+    align-items: center;
+    padding-left: 0;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .xp-welcome-user-card {
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 90% !important;
+    max-width: 350px;
+    padding: 16px 20px !important;
+    gap: 12px;
+    margin: 0 auto;
+  }
+
+  .xp-welcome-avatar {
+    width: 72px;
+    height: 72px;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  .xp-welcome-avatar svg {
+    width: 72px !important;
+    height: 72px !important;
+  }
+
+  .xp-welcome-user-name {
+    text-align: center;
+    font-size: 18px !important;
+  }
+
+  .xp-welcome-user-info {
+    width: 100%;
+    align-items: center;
+  }
+
+  .xp-welcome-form {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100%;
+  }
+
+  .xp-welcome-password-row {
+    flex-direction: row !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+
+  .xp-welcome-input {
+    min-height: 44px !important;
+    font-size: 16px !important;
+    padding: 10px 12px !important;
+    border: 2px inset #ffffff !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    flex: 1;
+  }
+
+  .xp-welcome-btn-primary {
+    width: 60px !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    font-size: 18px !important;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .xp-welcome-switch-btn {
+    margin-top: 10px;
+    font-size: 14px;
+    display: block;
+    text-align: center;
+  }
+
+  .xp-welcome-bottom {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+  }
+
+  .xp-welcome-instructions {
+    display: none !important;
+  }
+
+  .xp-welcome-turnoff {
+    gap: 8px;
+  }
+
+  .xp-welcome-turnoff-text {
+    font-size: 14px !important;
+  }
+
+  .xp-welcome-turnoff-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
 }
 
 /* =========================================================
@@ -1984,4 +1933,39 @@ body {
   resize: none !important;
   border-radius: 0 !important;
   border: none !important;
-}
+}
+
+/* =========================================================
+   MOBILE LOG OFF BUTTON 
+   ========================================================= */
+.xp-mobile-logout-btn {
+  /* 1. เปลี่ยนพื้นหลังให้โปร่งใส จะได้กลืนไปกับแถบสีฟ้าดูเป็นอันหนึ่งอันเดียวกัน */
+  background: transparent; /* เดิมเป็น var(--xp-blue) */
+  border: none;
+  border-radius: 3px;
+  color: white;
+  font-family: var(--xp-font);
+  
+  /* 2. ปรับขนาดตัวอักษรตรงนี้ */
+  font-size: 11px; 
+  font-weight: bold;
+  
+  /* 3. ลดขนาด Padding (บน-ล่าง ซ้าย-ขวา) ให้ปุ่มดูเล็กลงและไม่เทอะทะ */
+  padding: 2px 6px; /* ลดลงจาก 4px 8px */
+  
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+  
+  /* 4. เอาเส้นขอบเงาด้านในออก เพื่อให้ปุ่มแบนราบ (Flat design) */
+  box-shadow: none; 
+  position: relative;
+}
+
+/* เอฟเฟกต์ตอนเอานิ้วกด (ยังคงเก็บไว้ได้ครับ) */
+.xp-mobile-logout-btn:active {
+  background: rgba(0, 0, 0, 0.1); /* ทำให้พื้นหลังทึบลงนิดนึงตอนกด */
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.5);
+}

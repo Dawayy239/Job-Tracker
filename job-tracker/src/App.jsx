@@ -18,7 +18,7 @@ const STATUS_BADGES = {
 };
 
 // 💡 ย้าย XPWindow ออกมาด้านนอก เพื่อป้องกันการ Re-render และ Scroll เด้งกลับ
-const XPWindow = ({ title, icon, menuBar, disableResize, children, width = 600, height = 'auto', windowId, zIndex = 10, onClose, onMinimize, onMaximize, winState, className = '', isMobile, windowPositions, activeWindow, onMouseDown }) => {
+const XPWindow = ({ title, icon, menuBar, disableResize, children, width = 600, height = 'auto', windowId, zIndex = 10, onClose, onMinimize, onMaximize, winState, className = '', isMobile, windowPositions, activeWindow, onMouseDown, onLogout }) => {
   const pos = windowPositions[windowId] || { x: 100, y: 20 };
   const windowRef = useRef(null);
   const [size, setSize] = useState({ width, height });
@@ -91,9 +91,20 @@ const XPWindow = ({ title, icon, menuBar, disableResize, children, width = 600, 
 
     return (
       <div className={`xp-mobile-main-view ${className}`}>
-        <div className="xp-title-bar-mobile" style={{ height: '44px', borderRadius: 0 }}>
-          <div className="xp-title-icon">{icon}</div>
-          <div className="xp-title-text">{title}</div>
+        <div className="xp-title-bar-mobile" style={{ height: '44px', borderRadius: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center' }}>
+            <div className="xp-title-icon">{icon}</div>
+            <div className="xp-title-text">{title}</div>
+          </div>
+          {onLogout && (
+            <button 
+              className="xp-mobile-logout-btn" 
+              onClick={(e) => { e.stopPropagation(); onLogout(); }}
+              title="Log Off"
+            >
+              🔑 Log Off
+            </button>
+          )}
         </div>
         {menuBar && (
           <div style={{ display: 'flex', background: '#ECE9D8', padding: '8px', fontSize: '14px', borderBottom: '1px solid #ACA899', gap: '16px' }}>
@@ -562,11 +573,15 @@ export default function App() {
   const [clock, setClock] = useState(new Date());
   const [activeWindow, setActiveWindow] = useState('main');
   const [isStartMenuOpen, setIsStartMenuOpen] = useState(false);
-  const [windowPositions, setWindowPositions] = useState({
-    main: { x: 80, y: 20 },
-    addJob: { x: 150, y: 50 },
-    stats: { x: 200, y: 60 },
-    minesweeper: { x: 500, y: 80 }
+  const [windowPositions, setWindowPositions] = useState(() => {
+    const wWidth = typeof window !== 'undefined' ? window.innerWidth : 1024;
+    const wHeight = typeof window !== 'undefined' ? window.innerHeight : 768;
+    return {
+      main: { x: (wWidth / 2) - (680 / 2), y: (wHeight / 2) - (560 / 2) },
+      addJob: { x: (wWidth / 2) - (480 / 2), y: (wHeight / 2) - (500 / 2) },
+      stats: { x: (wWidth / 2) - (400 / 2), y: (wHeight / 2) - (400 / 2) },
+      minesweeper: { x: (wWidth / 2) - (180 / 2), y: (wHeight / 2) - (250 / 2) }
+    };
   });
   const [isMobile, setIsMobile] = useState(false);
 
@@ -609,15 +624,24 @@ export default function App() {
     window.addEventListener('resize', checkMobile);
 
     // Center the pop-up windows and main window initially
-    setWindowPositions(prev => ({
-      ...prev,
+    setWindowPositions({
       main: {
-        x: Math.max(20, (window.innerWidth - 600) / 2), // assuming default width 600
-        y: Math.max(20, (window.innerHeight - 500) / 2)
+        x: (window.innerWidth / 2) - (680 / 2),
+        y: (window.innerHeight / 2) - (560 / 2)
       },
-      addJob: { x: Math.max(20, (window.innerWidth - 480) / 2), y: Math.max(20, (window.innerHeight - 500) / 2) },
-      stats: { x: Math.max(20, (window.innerWidth - 400) / 2), y: Math.max(20, (window.innerHeight - 400) / 2) }
-    }));
+      addJob: {
+        x: (window.innerWidth / 2) - (480 / 2),
+        y: (window.innerHeight / 2) - (500 / 2)
+      },
+      stats: {
+        x: (window.innerWidth / 2) - (400 / 2),
+        y: (window.innerHeight / 2) - (400 / 2)
+      },
+      minesweeper: {
+        x: (window.innerWidth / 2) - (180 / 2),
+        y: (window.innerHeight / 2) - (250 / 2)
+      }
+    });
 
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
@@ -908,10 +932,10 @@ export default function App() {
           <button className="xp-welcome-turnoff">
             <div className="xp-welcome-turnoff-icon">⏻</div>
             <div>
-              <div style={{ fontSize: '18px', color: 'white', fontFamily: 'Tahoma, Arial, sans-serif' }}>Turn off computer</div>
+              <div className="xp-welcome-turnoff-text" style={{ fontSize: '18px', color: 'white', fontFamily: 'Tahoma, Arial, sans-serif' }}>Turn off computer</div>
             </div>
           </button>
-          <div style={{ color: 'rgba(255,255,255,0.8)', fontSize: '12px', fontFamily: 'Tahoma, Arial, sans-serif', textAlign: 'right', paddingRight: '20px' }}>
+          <div className="xp-welcome-instructions" style={{ color: 'rgba(255,255,255,0.8)', fontSize: '12px', fontFamily: 'Tahoma, Arial, sans-serif', textAlign: 'right', paddingRight: '20px' }}>
             After you log on, you can add or change accounts.<br />Just go to Control Panel and click User Accounts.
           </div>
         </div>
@@ -1105,6 +1129,7 @@ export default function App() {
               windowPositions={windowPositions}
               activeWindow={activeWindow}
               onMouseDown={handleMouseDown}
+              onLogout={handleLogout}
             >
               <div className="xp-flex xp-gap-2 xp-mb-2" style={{ padding: '4px 0', borderBottom: '1px solid var(--xp-gray)' }}>
                 <button onClick={() => { setFormData(initialForm); setIsEditing(false); openWindow('addJob'); }} className="xp-button primary" style={{ fontWeight: 'bold', flex: 1 }}>
@@ -1117,14 +1142,14 @@ export default function App() {
 
               <div className="xp-flex xp-gap-2 xp-mb-2">
                 <input type="text" placeholder="ค้นหา..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="xp-input xp-flex-1" />
-                <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="xp-select" style={{ width: '80px' }}>
+                <select value={sortBy || 'newest'} onChange={(e) => setSortBy(e.target.value || 'newest')} className="xp-select" style={{ width: '80px' }}>
                   <option value="newest">ล่าสุด</option>
                   <option value="oldest">เก่าสุด</option>
                   <option value="a-z">A-Z</option>
                 </select>
               </div>
 
-              <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className="xp-select xp-w-full xp-mb-2">
+              <select value={filterStatus || 'All'} onChange={(e) => setFilterStatus(e.target.value || 'All')} className="xp-select xp-w-full xp-mb-2">
                 <option value="All">📌 ทุกสถานะ</option>
                 {STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
               </select>
@@ -1143,20 +1168,20 @@ export default function App() {
                   {filteredJobs.map((job) => (
                     <div key={job.id} className="xp-list-item" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '4px', padding: '10px' }}>
                       <div className="xp-flex xp-justify-between xp-w-full xp-items-center">
-                        <strong style={{ fontSize: '13px' }}>{job.company}</strong>
+                        <strong style={{ fontSize: '13px' }}>{job.company || <span style={{ color: '#808080', fontStyle: 'italic' }}>N/A</span>}</strong>
                         <div className="xp-flex xp-gap-1">
                           <button onClick={() => handleEdit(job)} className="xp-button" style={{ padding: '2px 8px', fontSize: '11px' }}>✏️</button>
                           <button onClick={() => setItemToDelete(job.id)} className="xp-button danger" style={{ padding: '2px 8px', fontSize: '11px' }}>🗑️</button>
                         </div>
                       </div>
-                      <div style={{ fontSize: '12px', color: '#0054E3', fontWeight: 'bold' }}>{job.position}</div>
+                      <div style={{ fontSize: '12px', color: '#0054E3', fontWeight: 'bold' }}>{job.position || <span style={{ color: '#808080', fontStyle: 'italic' }}>N/A</span>}</div>
                       <div className="xp-flex xp-gap-2 xp-wrap">
-                        <span className={`xp-badge ${STATUS_BADGES[job.status] || 'xp-badge-waiting'}`}>{job.status}</span>
-                        <span className="xp-badge" style={{ background: '#F0F0F0', borderColor: '#808080' }}>{job.workMode}</span>
+                        <span className={`xp-badge ${STATUS_BADGES[job.status] || 'xp-badge-waiting'}`}>{job.status || 'N/A'}</span>
+                        <span className="xp-badge" style={{ background: '#F0F0F0', borderColor: '#808080' }}>{job.workMode || <span style={{ color: '#808080', fontStyle: 'italic' }}>N/A</span>}</span>
                       </div>
                       <div className="xp-flex xp-gap-3" style={{ fontSize: '11px', color: '#404040' }}>
-                        <span>🗓 {job.date}</span>
-                        {job.salary && job.salary !== 'ไม่ระบุ' && <span>💰 {job.salary}</span>}
+                        <span>🗓 {job.date || <span style={{ color: '#808080', fontStyle: 'italic' }}>N/A</span>}</span>
+                        <span>💰 {job.salary && job.salary.trim() !== '' && job.salary !== 'ไม่ระบุ' ? job.salary : <span style={{ color: '#808080', fontStyle: 'italic' }}>ไม่ระบุ</span>}</span>
                       </div>
                       {job.link && <a href={job.link} target="_blank" rel="noopener noreferrer" style={{ color: '#0054E3', fontSize: '11px' }}>🔗 ดูประกาศงาน</a>}
                       {job.notes && <div style={{ fontSize: '11px', color: '#606060', background: '#F8F8F8', padding: '4px', border: '1px solid #E0E0E0', width: '100%' }}>📝 {job.notes}</div>}
@@ -1239,12 +1264,12 @@ export default function App() {
 
               <div className="xp-flex xp-gap-2 xp-mb-2" style={{ padding: '0 8px' }}>
                 <input type="text" placeholder="ค้นหาบริษัท หรือ ตำแหน่ง..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="xp-input xp-flex-1" />
-                <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="xp-select" style={{ width: '90px' }}>
+                <select value={sortBy || 'newest'} onChange={(e) => setSortBy(e.target.value || 'newest')} className="xp-select" style={{ width: '90px' }}>
                   <option value="newest">ล่าสุด</option>
                   <option value="oldest">เก่าสุด</option>
                   <option value="a-z">A-Z</option>
                 </select>
-                <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} className="xp-select" style={{ width: '110px' }}>
+                <select value={filterStatus || 'All'} onChange={(e) => setFilterStatus(e.target.value || 'All')} className="xp-select" style={{ width: '110px' }}>
                   <option value="All">ทุกสถานะ</option>
                   {STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
@@ -1265,19 +1290,19 @@ export default function App() {
                     <div key={job.id} className="xp-list-item" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '4px', padding: '8px' }}>
                       <div className="xp-flex xp-justify-between xp-w-full xp-items-center">
                         <div className="xp-flex xp-gap-2 xp-items-center">
-                          <strong style={{ fontSize: '12px' }}>{job.company}</strong>
-                          <span className={`xp-badge ${STATUS_BADGES[job.status] || 'xp-badge-waiting'}`}>{job.status}</span>
-                          <span className="xp-badge" style={{ background: '#F0F0F0', borderColor: '#808080' }}>{job.workMode}</span>
+                          <strong style={{ fontSize: '12px' }}>{job.company || <span style={{ color: '#808080', fontStyle: 'italic' }}>N/A</span>}</strong>
+                          <span className={`xp-badge ${STATUS_BADGES[job.status] || 'xp-badge-waiting'}`}>{job.status || 'N/A'}</span>
+                          <span className="xp-badge" style={{ background: '#F0F0F0', borderColor: '#808080' }}>{job.workMode || <span style={{ color: '#808080', fontStyle: 'italic' }}>N/A</span>}</span>
                         </div>
                         <div className="xp-flex xp-gap-1">
                           <button onClick={() => { handleEdit(job); }} className="xp-button" style={{ padding: '1px 6px', fontSize: '10px' }}>✏️ แก้ไข</button>
                           <button onClick={() => setItemToDelete(job.id)} className="xp-button danger" style={{ padding: '1px 6px', fontSize: '10px' }}>🗑️ ลบ</button>
                         </div>
                       </div>
-                      <div style={{ fontSize: '11px', color: '#0054E3', fontWeight: 'bold' }}>{job.position}</div>
+                      <div style={{ fontSize: '11px', color: '#0054E3', fontWeight: 'bold' }}>{job.position || <span style={{ color: '#808080', fontStyle: 'italic' }}>N/A</span>}</div>
                       <div className="xp-flex xp-gap-3" style={{ fontSize: '10px', color: '#404040' }}>
-                        <span>🗓 {job.date}</span>
-                        {job.salary && job.salary !== 'ไม่ระบุ' && <span>💰 {job.salary}</span>}
+                        <span>🗓 {job.date || <span style={{ color: '#808080', fontStyle: 'italic' }}>N/A</span>}</span>
+                        <span>💰 {job.salary && job.salary.trim() !== '' && job.salary !== 'ไม่ระบุ' ? job.salary : <span style={{ color: '#808080', fontStyle: 'italic' }}>ไม่ระบุ</span>}</span>
                         {job.link && <a href={job.link} target="_blank" rel="noopener noreferrer" style={{ color: '#0054E3' }}>🔗 ดูประกาศงาน</a>}
                       </div>
                       {job.notes && <div style={{ fontSize: '10px', color: '#606060', background: '#F8F8F8', padding: '4px', border: '1px solid #E0E0E0', width: '100%' }}>📝 {job.notes}</div>}
